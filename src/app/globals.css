@@ -1,26 +1,238 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-ink: var(--ink);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Brand */
+  --brand: #0015FF;
+  --brand-foreground: #FFFFFF;
+  --brand-soft: rgba(0, 21, 255, 0.14);
+  --ink: #01020A;
+
+  /* Deep navy theme as default */
+  --background: #02030E;
+  --foreground: #FFFFFF;
+
+  --card: #07091F;
+  --card-foreground: #FFFFFF;
+
+  --popover: #07091F;
+  --popover-foreground: #FFFFFF;
+
+  --primary: #FFFFFF;
+  --primary-foreground: #02030E;
+
+  --secondary: #0B0E28;
+  --secondary-foreground: #FFFFFF;
+
+  --muted: #0B0E28;
+  --muted-foreground: #7E87B5;
+
+  --accent: #0B0E28;
+  --accent-foreground: #FFFFFF;
+
+  --destructive: oklch(0.704 0.191 22.216);
+
+  --border: rgba(255, 255, 255, 0.07);
+  --input: rgba(255, 255, 255, 0.10);
+  --ring: #0015FF;
+
+  --chart-1: #0015FF;
+  --chart-2: #4B5BFF;
+  --chart-3: #8A95FF;
+  --chart-4: #C9CEFF;
+  --chart-5: #FFFFFF;
+
+  --radius: 0.625rem;
+
+  --sidebar: #07091F;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #0015FF;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #0B0E28;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-ring: #0015FF;
+
+  /* Premium easing tokens — never default ease-in-out */
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv02", "cv11";
+    position: relative;
+  }
+  /* Global brightness damper — sits above everything, ignores pointer events */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.22);
+    z-index: 9999;
+  }
+  html {
+    @apply font-sans;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  /* Instrument Serif italic slants right; without compensation the trailing
+     letter visually collides with the next word. Pad italics inside display
+     headings so "exactly what" doesn't read as "exactlywhat". */
+  :is(h1, h2, h3, .font-display) :is(em, i, .italic) {
+    padding-right: 0.12em;
+  }
+  ::selection {
+    background-color: var(--brand);
+    color: white;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-brand {
+    background-image:
+      linear-gradient(to right, rgba(74,90,255,0.20) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(74,90,255,0.20) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-dot {
+    background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .mask-fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+  .mask-radial {
+    -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  }
+  .mask-fade-top {
+    -webkit-mask-image: linear-gradient(to top, black 60%, transparent);
+    mask-image: linear-gradient(to top, black 60%, transparent);
+  }
+  .container-tight {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+  .container-wide {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+  .shadow-brand {
+    box-shadow: 0 18px 50px -16px rgba(0, 21, 255, 0.55);
+  }
+  .glow-brand {
+    box-shadow: 0 0 0 1px rgba(0, 21, 255, 0.35), 0 0 60px -10px rgba(0, 21, 255, 0.55);
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #4B5BFF 0%, #8A95FF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .ink-card {
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0) 100%),
+      var(--card);
+  }
+  /* Synthwave perspective grid for hero — denser, more lines visible */
+  .perspective-floor {
+    background-image:
+      linear-gradient(to right, rgba(75, 91, 255, 0.32) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(75, 91, 255, 0.32) 1px, transparent 1px);
+    background-size: 36px 36px;
+    transform: perspective(700px) rotateX(64deg);
+    transform-origin: center top;
+    -webkit-mask-image:
+      linear-gradient(to bottom, black 0%, transparent 92%),
+      radial-gradient(ellipse 70% 100% at 50% 0%, black 30%, transparent 80%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, black 0%, transparent 92%),
+      radial-gradient(ellipse 70% 100% at 50% 0%, black 30%, transparent 80%);
+    mask-composite: intersect;
+  }
+
+  /* Brighter accent grid for above-the-fold backgrounds */
+  .bg-grid-dense {
+    background-image:
+      linear-gradient(to right, rgba(75, 91, 255, 0.10) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(75, 91, 255, 0.10) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
 }
