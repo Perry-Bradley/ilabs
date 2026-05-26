@@ -60,7 +60,11 @@
   --brand-soft: rgba(0, 21, 255, 0.14);
   --ink: #01020A;
 
-  /* Deep navy theme as default */
+  /* Accent — warm yellow paired with deep navy */
+  --accent-yellow: #FACC15;
+  --accent-yellow-soft: rgba(250, 204, 21, 0.14);
+
+  /* Deep navy theme */
   --background: #02030E;
   --foreground: #FFFFFF;
 
@@ -110,6 +114,55 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Hero entrance — single GPU-layered keyframe, no compositor thrash.
+   Element starts on its own GPU layer (translate3d) before animation begins,
+   so the browser doesn't have to promote/demote layers mid-frame. */
+@keyframes labsHeroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes labsHeroFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-rise,
+.hero-fade {
+  opacity: 0;
+  animation-duration: 1.4s;
+  animation-timing-function: var(--ease-out-quart);
+  animation-fill-mode: both;
+  will-change: opacity, transform;
+}
+
+.hero-rise {
+  animation-name: labsHeroRise;
+  /* Pre-promote to a GPU layer so the first frame is already composited */
+  transform: translate3d(0, 14px, 0);
+  backface-visibility: hidden;
+}
+
+.hero-fade {
+  animation-name: labsHeroFade;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-fade {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -117,16 +170,6 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "ss01", "cv02", "cv11";
-    position: relative;
-  }
-  /* Global brightness damper — sits above everything, ignores pointer events */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background: rgba(0, 0, 0, 0.22);
-    z-index: 9999;
   }
   html {
     @apply font-sans;

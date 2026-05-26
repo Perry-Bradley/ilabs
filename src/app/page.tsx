@@ -9,7 +9,6 @@ import {
   GraduationCap,
   Hammer,
   Infinity,
-  Languages,
   MapPin,
   Quote,
   RefreshCw,
@@ -26,6 +25,7 @@ import { CourseCard } from "@/components/course-card";
 import { COURSES } from "@/lib/courses";
 import { Magnetic } from "@/components/magnetic";
 import { ScrollIndicator } from "@/components/scroll-indicator";
+import { RevealGroup, RevealItem } from "@/components/reveal";
 
 export default function HomePage() {
   return (
@@ -39,7 +39,6 @@ export default function HomePage() {
       <Outcomes />
       <MentorsPreview />
       <Testimonials />
-      <FinalCTA />
     </>
   );
 }
@@ -83,7 +82,7 @@ function Hero() {
       {/* Background — deep navy radial lift */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,#05072A_0%,#02030E_55%,var(--background)_100%)]"
+        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,#0A1140_0%,#05071F_45%,var(--background)_100%)]"
       />
 
       {/* Subtle grid */}
@@ -101,36 +100,36 @@ function Hero() {
       <div className="container-wide flex flex-1 flex-col pb-8 pt-28 md:pb-10 md:pt-32">
         {/* Main content — vertically centered between nav and scroll arrow */}
         <div className="flex flex-1 items-center">
-          <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid w-full items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-white/85 backdrop-blur">
+            <div className="hero-fade inline-flex items-center gap-2 rounded-full border border-yellow-400/30 bg-yellow-400/[0.06] px-3 py-1 text-xs font-medium text-white/85 backdrop-blur" style={{ animationDelay: "0ms" }}>
               <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-400 opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-yellow-400" />
               </span>
               Now enrolling · Cohort 01
             </div>
 
-            <h1 className="mt-10 font-display text-[46px] leading-[1.05] tracking-tight text-white sm:mt-12 sm:text-6xl md:text-7xl">
+            <h1 className="hero-rise mt-10 font-display text-[46px] leading-[1.05] tracking-tight text-foreground sm:mt-12 sm:text-6xl md:text-7xl" style={{ animationDelay: "120ms" }}>
               Where Learners
               <span className="block">
-                become <span className="gradient-text italic">builders.</span>
+                become <span className="italic text-brand">builders.</span>
               </span>
             </h1>
-            <p className="mt-9 max-w-xl text-balance text-base leading-[1.7] text-white/65 sm:mt-10 sm:text-lg">
-              Invollv Labs is where Cameroonians learn to design, build, and
+            <p className="hero-rise mt-9 max-w-xl text-balance text-base leading-[1.7] text-white/65 sm:mt-10 sm:text-lg" style={{ animationDelay: "240ms" }}>
+              <span className="font-medium text-brand">Invollv Labs</span> is where Cameroonians learn to design, build, and
               ship digital products that compete on the global stage. No prior
               experience needed.
             </p>
 
-            <div className="relative mt-12 flex flex-nowrap items-center gap-3 sm:mt-14">
+            <div className="hero-rise relative mt-12 flex flex-nowrap items-center gap-3 sm:mt-14" style={{ animationDelay: "360ms" }}>
               <Magnetic strength={0.4}>
                 <Link
                   href="/apply"
-                  className="group inline-flex items-center gap-1 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-sm font-medium text-[#04061A] transition-colors hover:bg-white/90 sm:pl-6"
+                  className="group inline-flex items-center gap-1 rounded-full bg-foreground py-1.5 pl-4 pr-1.5 text-sm font-medium text-background transition-colors hover:bg-white/90 sm:pl-6"
                 >
                   Apply now
-                  <span className="ml-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#04061A] text-white transition-transform duration-300 group-hover:rotate-45 sm:h-10 sm:w-10">
+                  <span className="ml-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-background text-foreground transition-transform duration-300 group-hover:rotate-45 sm:h-10 sm:w-10">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>
@@ -138,19 +137,18 @@ function Hero() {
               <Magnetic strength={0.3}>
                 <Link
                   href="/courses"
-                  className="group inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.03] py-1.5 pl-4 pr-1.5 text-sm font-medium text-white transition-colors hover:bg-white/[0.07] sm:pl-6"
+                  className="group inline-flex items-center gap-1 rounded-full border border-white/20 bg-transparent py-1.5 pl-4 pr-1.5 text-sm font-medium text-foreground transition-colors hover:bg-white/[0.05] sm:pl-6"
                 >
                   Browse courses
-                  <span className="ml-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.08] text-white transition-transform duration-300 group-hover:rotate-45 sm:h-10 sm:w-10">
+                  <span className="ml-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] text-foreground transition-transform duration-300 group-hover:rotate-45 sm:h-10 sm:w-10">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>
               </Magnetic>
             </div>
 
-            <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-5 text-sm text-white/60 sm:mt-16 sm:flex sm:flex-wrap sm:items-center sm:gap-x-8">
+            <ul className="hero-rise mt-14 grid grid-cols-2 gap-x-6 gap-y-5 text-sm text-white/60 sm:mt-16 sm:flex sm:flex-wrap sm:items-center sm:gap-x-8" style={{ animationDelay: "480ms" }}>
               {[
-                { icon: Languages, label: "Bilingual EN/FR" },
                 { icon: MapPin, label: "Based in Buea" },
                 { icon: Users, label: "Physical classes" },
                 { icon: Infinity, label: "Lifetime mentorship" },
@@ -163,14 +161,14 @@ function Hero() {
             </ul>
           </div>
 
-          <div className="hidden lg:col-span-5 lg:block">
+          <div className="hero-fade hidden lg:col-span-5 lg:block" style={{ animationDelay: "300ms" }}>
             <HeroVisual />
           </div>
           </div>
         </div>
 
         {/* Scroll indicator — sits at viewport bottom */}
-        <div className="flex justify-center pt-12 md:pt-16">
+        <div className="hero-fade flex justify-center pt-12 md:pt-16" style={{ animationDelay: "700ms" }}>
           <ScrollIndicator />
         </div>
       </div>
@@ -185,7 +183,7 @@ function HeroVisual() {
         aria-hidden
         className="absolute -inset-4 -z-10 rounded-[32px] bg-[radial-gradient(ellipse_at_top,rgba(0,21,255,0.18),transparent_70%)] blur-2xl"
       />
-      <div className="relative overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#05071C]/90 shadow-[0_20px_60px_-30px_rgba(0,21,255,0.45)] backdrop-blur-xl">
+      <div className="relative overflow-hidden rounded-[20px] border border-white/[0.08] bg-card shadow-[0_20px_60px_-30px_rgba(0,21,255,0.30)] backdrop-blur-xl">
         {/* Top status bar — terminal style */}
         <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
           <div className="flex items-center gap-1.5">
@@ -196,10 +194,10 @@ function HeroVisual() {
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
             labs · live
           </p>
-          <span className="flex items-center gap-1.5 text-[10px] text-emerald-400/80">
+          <span className="flex items-center gap-1.5 text-[10px] text-yellow-400/85">
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-400 opacity-60" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-yellow-400" />
             </span>
             online
           </span>
@@ -219,8 +217,17 @@ function HeroVisual() {
           {/* Response bubble */}
           <div className="rounded-xl border border-[#0015FF]/30 bg-[#0015FF]/[0.06] p-3">
             <div className="flex items-center gap-2">
-              <span className="grid h-5 w-5 place-items-center rounded-md bg-[#0015FF]/30 ring-1 ring-[#0015FF]/40">
-                <span className="h-1.5 w-1.5 rounded-full bg-white" />
+              <span className="grid h-5 w-5 place-items-center rounded-md bg-white/10 ring-1 ring-white/15">
+                <svg
+                  viewBox="0 0 8 12"
+                  className="h-3 w-2"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden
+                >
+                  <rect x="3" y="0" width="2" height="7" rx="0.6" fill="#FFFFFF" />
+                  <circle cx="4" cy="10" r="1.5" fill="#0015FF" />
+                </svg>
               </span>
               <p className="font-mono text-[10px] uppercase tracking-wider text-white/50">
                 labs · mentor
@@ -244,7 +251,7 @@ function HeroVisual() {
                 key={s.l}
                 className="rounded-lg border border-white/[0.05] bg-white/[0.02] px-2.5 py-2"
               >
-                <p className="font-display text-base leading-none text-white">
+                <p className="font-display text-base leading-none text-foreground">
                   {s.v}
                 </p>
                 <p className="mt-1 text-[9px] uppercase tracking-wider text-white/40">
@@ -275,8 +282,8 @@ function SocialProof() {
   const stats = [
     { num: "30+", label: "Students trained" },
     { num: "6", label: "Live courses" },
-    { num: "100%", label: "Bilingual delivery" },
-    { num: "July 2026", label: "Cohort 01 launch" },
+    { num: "100%", label: "Mentor-led" },
+    { num: "July", label: "Cohort 01 launch" },
   ];
   return (
     <div className="border-y border-white/[0.06]">
@@ -307,8 +314,8 @@ function CoursesGrid() {
             eyebrow="Courses"
             title={
               <>
-                Skills the market
-                <br className="hidden sm:block" /> is paying for.
+                Skills{" "}
+                <span className="italic text-brand">in demand.</span>
               </>
             }
             description="Every course is built around one question: what does this skill unlock for you?"
@@ -321,11 +328,64 @@ function CoursesGrid() {
           </Button>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {COURSES.slice(0, 6).map((c) => (
-            <CourseCard key={c.slug} course={c} />
-          ))}
-        </div>
+        <RevealGroup
+          stagger={0.06}
+          delayChildren={0.05}
+          className="mt-14 divide-y divide-white/[0.06] border-y border-white/[0.06]"
+        >
+          {COURSES.slice(0, 6).map((c, i) => {
+            const enrolling = c.status === "enrolling";
+            return (
+              <RevealItem key={c.slug}>
+                <Link
+                  href={`/courses/${c.slug}`}
+                  className="group relative grid grid-cols-1 gap-3 py-10 transition-colors md:grid-cols-12 md:gap-8 md:py-14"
+                >
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-[-1rem] inset-y-0 -z-10 bg-[radial-gradient(ellipse_60%_120%_at_50%_50%,rgba(0,21,255,0.06),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  />
+                  <span className="font-display text-sm tracking-wider text-white/40 md:col-span-1 md:text-base">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="md:col-span-5">
+                    <h3 className="font-display text-3xl leading-[1.05] tracking-tight text-white transition-colors duration-500 group-hover:text-brand sm:text-4xl md:text-5xl">
+                      {c.name}
+                    </h3>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground md:hidden">
+                      <span>{c.duration}</span>
+                      <span>·</span>
+                      <span>{c.level}</span>
+                      <span>·</span>
+                      <span className={enrolling ? "text-yellow-300" : "text-red-300"}>
+                        {enrolling ? "Enrolling" : "Coming soon"}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted-foreground md:col-span-4 md:text-base">
+                    {c.short}
+                  </p>
+                  <div className="hidden items-start justify-end pt-1 md:col-span-2 md:flex">
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.18em] text-white/55 transition-colors duration-500 group-hover:text-brand">
+                      Course details
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5 md:col-span-12 md:col-start-2">
+                    {c.tools.slice(0, 4).map((tool) => (
+                      <span
+                        key={tool}
+                        className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-white/70 transition-colors group-hover:border-brand/30 group-hover:text-brand"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </Link>
+              </RevealItem>
+            );
+          })}
+        </RevealGroup>
       </div>
     </Section>
   );
@@ -481,31 +541,29 @@ function Outcomes() {
     { n: "∞", label: "Mentor access" },
   ];
   return (
-    <Section>
+    <Section className="relative overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0015FF]/[0.06] blur-[180px]"
+      />
       <div className="container-wide">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <SectionHeading
               eyebrow="Outcomes"
-              title={
-                <>
-                  What graduates
-                  <br />
-                  walk away with.
-                </>
-              }
+              title={<>What you&apos;ll walk away with.</>}
             />
 
             <div className="mt-10 grid gap-8 sm:grid-cols-2 sm:gap-6">
               <div>
-                <Badge className="bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/25">
+                <Badge className="bg-yellow-500/15 text-yellow-300 ring-1 ring-yellow-500/25">
                   By graduation
                 </Badge>
                 <ul className="mt-4 space-y-3">
                   {grad.map((g) => (
                     <li key={g} className="flex items-start gap-3 text-foreground">
-                      <span className="mt-0.5 grid h-5 w-5 place-items-center rounded-md bg-emerald-500/20 ring-1 ring-emerald-500/30">
-                        <Check className="h-3 w-3 text-emerald-300" />
+                      <span className="mt-0.5 grid h-5 w-5 place-items-center rounded-md bg-yellow-500/20 ring-1 ring-yellow-500/30">
+                        <Check className="h-3 w-3 text-yellow-300" />
                       </span>
                       <span className="text-sm">{g}</span>
                     </li>
@@ -514,14 +572,14 @@ function Outcomes() {
               </div>
 
               <div>
-                <Badge className="bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/25">
+                <Badge className="bg-red-500/15 text-red-300 ring-1 ring-red-500/25">
                   Within 3 months
                 </Badge>
                 <ul className="mt-4 space-y-3">
                   {sixMonths.map((g) => (
                     <li key={g} className="flex items-start gap-3 text-foreground">
-                      <span className="mt-0.5 grid h-5 w-5 place-items-center rounded-md bg-amber-500/20 ring-1 ring-amber-500/30">
-                        <Check className="h-3 w-3 text-amber-300" />
+                      <span className="mt-0.5 grid h-5 w-5 place-items-center rounded-md bg-red-500/20 ring-1 ring-red-500/30">
+                        <Check className="h-3 w-3 text-red-300" />
                       </span>
                       <span className="text-sm">{g}</span>
                     </li>
@@ -532,22 +590,27 @@ function Outcomes() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="grid grid-cols-2 gap-x-4 gap-y-10">
+            <RevealGroup
+              stagger={0.1}
+              delayChildren={0.1}
+              className="grid grid-cols-2 gap-x-4 gap-y-10"
+            >
               {stats.map((s, i) => (
-                <div
-                  key={s.label}
-                  className={`relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.06] via-white/[0.03] to-transparent p-7 ring-1 ring-inset ring-white/5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] ${
-                    i === 0 || i === 3 ? "sm:translate-y-6" : ""
-                  }`}
-                >
-                  <p className="font-display text-5xl leading-none tracking-tight text-brand">
-                    {s.n}
-                  </p>
-                  <p className="mt-3 text-sm text-muted-foreground">{s.label}</p>
-                  <CircleDot className="absolute right-4 top-4 h-4 w-4 text-white/20" />
-                </div>
+                <RevealItem key={s.label}>
+                  <div
+                    className={`relative h-full overflow-hidden rounded-2xl border border-white/10 bg-card p-7 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_30px_60px_-30px_rgba(0,21,255,0.35)] ${
+                      i === 0 || i === 3 ? "sm:translate-y-6" : ""
+                    }`}
+                  >
+                    <p className="font-display text-5xl leading-none tracking-tight text-brand">
+                      {s.n}
+                    </p>
+                    <p className="mt-3 text-sm text-muted-foreground">{s.label}</p>
+                    <CircleDot className="absolute right-4 top-4 h-4 w-4 text-white/20" />
+                  </div>
+                </RevealItem>
               ))}
-            </div>
+            </RevealGroup>
           </div>
         </div>
       </div>
@@ -562,13 +625,13 @@ function MentorsPreview() {
       name: "Lead UX Mentor",
       role: "Senior Product Designer",
       bio: "Designs SaaS interfaces for African fintech and global startups. Brings live client work into every session.",
-      tags: ["Figma", "UX Design", "Bilingual"],
+      tags: ["Figma", "UX Design", "Prototyping"],
     },
     {
       name: "Webflow Mentor",
       role: "No-code Web Professional",
       bio: "Builds high-converting Webflow sites for ambitious brands. Webflow Expert certified.",
-      tags: ["Webflow", "Brand", "Bilingual"],
+      tags: ["Webflow", "Brand", "CMS"],
     },
     {
       name: "SEO Mentor",
@@ -594,38 +657,41 @@ function MentorsPreview() {
           </Button>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <RevealGroup
+          stagger={0.1}
+          delayChildren={0.05}
+          className="mt-12 grid gap-5 md:grid-cols-3"
+        >
           {mentors.map((m) => (
-            <div
-              key={m.name}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-foreground/15"
-            >
-              <div className="flex items-center gap-3">
-                <div
-                  className="h-12 w-12 rounded-full bg-gradient-to-br from-brand to-[#8A95FF] ring-2 ring-card"
-                  aria-hidden
-                />
-                <div>
-                  <p className="font-semibold text-foreground">{m.name}</p>
-                  <p className="text-xs text-muted-foreground">{m.role}</p>
+            <RevealItem key={m.name}>
+              <div className="group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all duration-500 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_30px_60px_-25px_rgba(0,21,255,0.30)]">
+                <div className="flex items-center gap-3">
+                  <div
+                    className="h-12 w-12 rounded-full bg-gradient-to-br from-brand to-[#8A95FF] ring-2 ring-card"
+                    aria-hidden
+                  />
+                  <div>
+                    <p className="font-semibold text-foreground">{m.name}</p>
+                    <p className="text-xs text-muted-foreground">{m.role}</p>
+                  </div>
+                </div>
+                <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                  {m.bio}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {m.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-md bg-brand-soft px-2 py-0.5 text-[11px] font-medium text-brand"
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
               </div>
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                {m.bio}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-1.5">
-                {m.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-md bg-brand-soft px-2 py-0.5 text-[11px] font-medium text-brand"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </div>
     </Section>
   );
@@ -683,7 +749,7 @@ function Testimonials() {
                   {Array.from({ length: 5 }).map((_, idx) => (
                     <Star
                       key={idx}
-                      className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
+                      className="h-3.5 w-3.5 fill-red-400 text-red-400"
                     />
                   ))}
                 </div>
@@ -696,75 +762,3 @@ function Testimonials() {
   );
 }
 
-/* ───────────────────────── FINAL CTA ───────────────────────── */
-function FinalCTA() {
-  return (
-    <section className="relative overflow-hidden border-t border-white/[0.05] bg-background py-24 md:py-36">
-      {/* Background — single deep brand glow rising from bottom */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 -bottom-40 -z-10 h-[520px] bg-[radial-gradient(ellipse_60%_100%_at_50%_100%,rgba(0,21,255,0.28),transparent_70%)]"
-      />
-      {/* Subtle grid masked toward centre */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-[0.08] [mask-image:radial-gradient(ellipse_60%_80%_at_50%_50%,black_25%,transparent_75%)]"
-      />
-
-      <div className="container-wide">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          {/* Eyebrow */}
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-white/65 backdrop-blur">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            </span>
-            Cohort 01 · Now enrolling
-          </span>
-
-          {/* Headline — one statement, full weight */}
-          <h2
-            className="mt-10 font-display text-white"
-            style={{
-              fontSize: "clamp(2.75rem, 8vw, 6.5rem)",
-              lineHeight: "0.92",
-              letterSpacing: "-0.02em",
-            }}
-          >
-            Build something
-            <br />
-            <span className="italic">that ships.</span>
-          </h2>
-
-          {/* Description */}
-          <p className="mt-8 max-w-lg text-balance text-base leading-relaxed text-white/60 sm:text-lg">
-            Cohort 01 is forming now. Apply today and join the first wave
-            of builders shipping work that matters.
-          </p>
-
-          {/* CTA row */}
-          <div className="mt-12 flex flex-col items-center gap-6 sm:flex-row sm:gap-7">
-            <Magnetic strength={0.4}>
-              <Link
-                href="/apply"
-                className="group inline-flex items-center gap-1 rounded-full bg-white py-1.5 pl-6 pr-1.5 text-sm font-medium text-[#04061A] transition-colors hover:bg-white/90"
-              >
-                Apply now
-                <span className="ml-2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#04061A] text-white transition-transform duration-300 group-hover:rotate-45">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </Link>
-            </Magnetic>
-            <a
-              href="mailto:hello@invollv.com"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-white/70 transition-colors hover:text-white"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-white/30 transition-colors group-hover:bg-white" />
-              hello@invollv.com
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}

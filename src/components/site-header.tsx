@@ -10,11 +10,12 @@ import { Magnetic } from "@/components/magnetic";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
+  { href: "/", label: "Home" },
   { href: "/courses", label: "Courses" },
-  { href: "/how-it-works", label: "How it works" },
   { href: "/mentors", label: "Mentors" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -61,9 +62,9 @@ export function SiteHeader() {
       <div className="mx-auto w-[min(100%-1.5rem,72rem)]">
         <div
           className={cn(
-            "pointer-events-auto relative flex h-14 items-center justify-between gap-4 rounded-full px-4 transition-all duration-500 md:px-5",
+            "pointer-events-auto relative flex h-[68px] items-center justify-between gap-4 rounded-full px-5 transition-all duration-500 md:px-6",
             scrolled
-              ? "border border-white/[0.08] bg-background/70 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl"
+              ? "border border-white/[0.10] bg-white/[0.06] shadow-[0_10px_40px_-12px_rgba(0,0,0,0.55),inset_0_1px_0_0_rgba(255,255,255,0.08)] backdrop-blur-2xl backdrop-saturate-150"
               : "border border-transparent bg-transparent"
           )}
         >
@@ -72,19 +73,21 @@ export function SiteHeader() {
             className="group flex items-center text-white"
             aria-label="Invollv Labs home"
           >
-            <Logo size={20} />
+            <Logo size={24} />
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
             {NAV_LINKS.map((link) => {
               const active =
-                pathname === link.href ||
-                (link.href !== "/" && pathname.startsWith(link.href));
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname === link.href ||
+                    pathname.startsWith(`${link.href}/`);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="relative rounded-full px-3.5 py-1.5 text-[13px] font-medium text-foreground/75 transition-colors hover:text-foreground"
+                  className="relative rounded-full px-3.5 py-1.5 text-[13px] font-medium text-white/75 transition-colors hover:text-foreground"
                 >
                   {active && (
                     <motion.span
@@ -103,10 +106,10 @@ export function SiteHeader() {
             <Magnetic strength={0.35}>
               <Link
                 href="/apply"
-                className="group inline-flex items-center gap-1 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-[13px] font-medium text-[#04061A] transition-colors hover:bg-white/90"
+                className="group inline-flex items-center gap-1 rounded-full bg-foreground py-1.5 pl-4 pr-1.5 text-[13px] font-medium text-background transition-colors hover:bg-white/90"
               >
                 Apply
-                <span className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#04061A] text-white transition-transform duration-300 group-hover:rotate-45">
+                <span className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-background text-foreground transition-transform duration-300 group-hover:rotate-45">
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
@@ -117,7 +120,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground/80 transition-colors hover:bg-white/[0.06] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/[0.06] md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -165,12 +168,12 @@ export function SiteHeader() {
                 onClick={() => setOpen(false)}
                 aria-label="Invollv Labs home"
               >
-                <Logo size={20} />
+                <Logo size={24} />
               </Link>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground/80 hover:bg-white/[0.06]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/80 hover:bg-white/[0.06]"
                 aria-label="Close menu"
               >
                 <X className="h-5 w-5" />
@@ -214,10 +217,10 @@ export function SiteHeader() {
                 <Link
                   href="/apply"
                   onClick={() => setOpen(false)}
-                  className="group inline-flex w-full items-center justify-between rounded-full bg-white px-5 py-3 text-sm font-medium text-[#04061A]"
+                  className="group inline-flex w-fit items-center gap-1 rounded-full bg-foreground py-1.5 pl-5 pr-1.5 text-sm font-medium text-background"
                 >
-                  Apply for Cohort 01
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#04061A] text-white transition-transform duration-300 group-hover:rotate-45">
+                  Apply now
+                  <span className="ml-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-background text-foreground transition-transform duration-300 group-hover:rotate-45">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>

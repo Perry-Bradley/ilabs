@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Section, SectionEyebrow, SectionHeading } from "@/components/section";
+import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = {
   title: "Blog — Invollv Labs",
@@ -47,19 +48,17 @@ export default function BlogPage() {
 
 function Hero() {
   return (
-    <Section className="relative overflow-hidden" bleed>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-grid mask-radial opacity-50" />
-      <div className="container-wide pt-20 pb-12 md:pt-28 md:pb-16 text-center">
-        <SectionEyebrow className="mx-auto">Writing</SectionEyebrow>
-        <h1 className="mx-auto mt-6 max-w-3xl font-display text-5xl leading-[1.02] tracking-tight text-balance text-foreground sm:text-6xl md:text-7xl">
-          Free knowledge. <span className="gradient-text italic">No paywall.</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
-          Practical guides, industry insights and career advice for Cameroon's
-          next generation of digital builders.
-        </p>
-      </div>
-    </Section>
+    <PageHero
+      label="Writing"
+      title={
+        <>
+          Free knowledge.
+          <br />
+          <span className="italic text-brand">No paywall.</span>
+        </>
+      }
+      description="Practical guides, industry insights and career advice for Cameroon's next generation of digital builders."
+    />
   );
 }
 
@@ -73,7 +72,7 @@ function Filters() {
             className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
               i === 0
                 ? "bg-brand text-white"
-                : "text-foreground/70 hover:bg-card hover:text-foreground"
+                : "text-white/70 hover:bg-card hover:text-foreground"
             }`}
           >
             {c}
@@ -88,7 +87,7 @@ function Featured() {
   return (
     <Section className="border-t border-border">
       <div className="container-wide">
-        <article className="group overflow-hidden rounded-3xl border border-border bg-card transition-all hover:border-foreground/15">
+        <article className="group overflow-hidden rounded-3xl border border-border bg-card transition-all hover:border-white/15">
           <div className="grid gap-0 md:grid-cols-12">
             <div className={`relative aspect-[4/3] overflow-hidden bg-gradient-to-br md:col-span-6 md:aspect-auto ${FEATURED.gradient}`}>
               <div className="absolute inset-0 bg-grid opacity-[0.08]" />
@@ -128,7 +127,7 @@ function Grid() {
         <SectionHeading eyebrow="Latest" title="Recent writing." />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {ARTICLES.map((a) => (
-            <article key={a.title} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-foreground/15">
+            <article key={a.title} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-white/15">
               <div className={`relative aspect-[16/9] overflow-hidden bg-gradient-to-br ${a.gradient}`}>
                 <div className="absolute inset-0 bg-grid opacity-[0.08]" />
               </div>

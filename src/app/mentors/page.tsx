@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArrowRight, ArrowUpRight, Calendar, Heart, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section, SectionEyebrow, SectionHeading } from "@/components/section";
+import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = {
   title: "Mentors — Invollv Labs",
@@ -11,52 +12,67 @@ export const metadata: Metadata = {
 
 const MENTORS = [
   {
-    name: "Lead UX Mentor",
-    role: "Senior Product Designer",
-    bio: "Designs SaaS interfaces for African fintech and global startups. Brings live client work into every session.",
-    tags: ["Figma", "UX Design", "Design systems"],
-    bilingual: true,
-    gradient: "from-[#0015FF] to-[#8A95FF]",
-  },
-  {
-    name: "Webflow Mentor",
-    role: "No-code Web Professional",
-    bio: "Builds high-converting Webflow sites for ambitious brands across CM, NG and the US. Webflow Expert certified.",
-    tags: ["Webflow", "Brand", "Framer"],
-    bilingual: true,
+    name: "Henry",
+    role: "WordPress · SEO Fundamentals",
+    bio: "Senior WordPress developer and SEO practitioner. Ships sites + ranks them for African brands.",
+    tags: ["WordPress", "SEO", "Content"],
     gradient: "from-[#0F6E56] to-[#7BD2B2]",
   },
   {
-    name: "SEO Mentor",
-    role: "SEO Consultant · 7+ years",
-    bio: "Helped African SaaS and ecommerce brands rank for high-intent terms in competitive global markets.",
-    tags: ["SEO", "WordPress", "Content"],
-    bilingual: false,
-    gradient: "from-[#FFB45A] to-[#B5235D]",
+    name: "Perry",
+    role: "WordPress · SEO Fundamentals",
+    bio: "Builds and maintains WordPress sites for SMEs and runs SEO retainers in parallel.",
+    tags: ["WordPress", "SEO", "Maintenance"],
+    gradient: "from-[#0015FF] to-[#8A95FF]",
   },
   {
-    name: "Brand Mentor",
-    role: "Brand Strategist & CD",
-    bio: "Builds identity systems for African fintech, lifestyle and media brands. Strong opinions on craft.",
-    tags: ["Brand", "Strategy", "Identity"],
-    bilingual: true,
+    name: "Yann",
+    role: "WordPress",
+    bio: "WordPress / WooCommerce specialist focused on performance and clean client hand-off.",
+    tags: ["WordPress", "WooCommerce"],
     gradient: "from-[#1E2147] to-[#0015FF]",
   },
   {
-    name: "WordPress Mentor",
-    role: "Senior WordPress & WooCommerce Dev",
-    bio: "Has shipped over 80 WordPress sites for African and international clients. Loves teaching the fundamentals.",
-    tags: ["WordPress", "WooCommerce", "Retainers"],
-    bilingual: false,
-    gradient: "from-[#0A0A0F] to-[#1E9E7A]",
+    name: "Emma",
+    role: "Graphic Design · Brand Identity · UI/UX",
+    bio: "Designer leading brand identity, graphic design, and contributing across UI/UX. Strong opinions on craft.",
+    tags: ["Brand", "Graphic Design", "Typography"],
+    gradient: "from-[#FFB45A] to-[#B5235D]",
   },
   {
-    name: "App Mentor",
-    role: "Mobile dev & no-code specialist",
-    bio: "Builds Flutterflow apps for African founders. Believes mobile-first is the only way for African builders.",
-    tags: ["Flutterflow", "Firebase", "Mobile"],
-    bilingual: true,
+    name: "Dre",
+    role: "Graphic Design · UI/UX · Video Editing",
+    bio: "Visual generalist — graphic design, product UI, and video editing. Cuts and ships across all three.",
+    tags: ["Graphic Design", "UI/UX", "Video"],
+    gradient: "from-[#FFB45A] to-[#FF7A45]",
+  },
+  {
+    name: "Fresh",
+    role: "UI/UX",
+    bio: "Lead UI/UX instructor. Designs product interfaces for SaaS startups and African fintech.",
+    tags: ["Figma", "UX Research", "Prototyping"],
+    gradient: "from-[#0015FF] to-[#4B5BFF]",
+  },
+  {
+    name: "Kampete",
+    role: "Mobile Dev with AI · Video Editing · AI Fluency",
+    bio: "Ships Flutter apps with AI as a daily pair programmer. Also edits video and teaches AI fluency.",
+    tags: ["Flutter", "AI tools", "Video"],
     gradient: "from-[#4B5BFF] to-[#0A66FF]",
+  },
+  {
+    name: "Cyril",
+    role: "AI Fluency",
+    bio: "AI strategist. Uses LLMs daily across design, code, research and writing. Teaches what actually works.",
+    tags: ["LLMs", "Prompting", "Automations"],
+    gradient: "from-[#0015FF] to-[#1E2147]",
+  },
+  {
+    name: "Charles",
+    role: "AI Fluency",
+    bio: "Builder and AI educator. Focused on practical workflows over hype.",
+    tags: ["AI tools", "Workflows", "Productivity"],
+    gradient: "from-[#1E2147] to-[#4B5BFF]",
   },
 ];
 
@@ -73,21 +89,18 @@ export default function MentorsPage() {
 
 function Hero() {
   return (
-    <Section className="relative overflow-hidden" bleed>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-grid mask-radial opacity-50" />
-      <div className="container-wide pt-20 pb-12 md:pt-28 md:pb-16 text-center">
-        <SectionEyebrow className="mx-auto">Mentors</SectionEyebrow>
-        <h1 className="mx-auto mt-6 max-w-3xl font-display text-5xl leading-[1.02] tracking-tight text-balance text-foreground sm:text-6xl md:text-7xl">
-          Taught by practitioners, <br />
-          not <span className="gradient-text italic">professors.</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
-          Every Invollv Labs mentor is actively working in their field — bringing
-          live client work, current tools and real industry experience into every
-          class.
-        </p>
-      </div>
-    </Section>
+    <PageHero
+      label="Mentors"
+      title={
+        <>
+          Taught by practitioners,
+          <br />
+          <span className="text-white/45">not</span>{" "}
+          <span className="italic text-brand">professors.</span>
+        </>
+      }
+      description="Every Invollv Labs mentor is actively working in their field — bringing live client work, current tools and real industry experience into every class."
+    />
   );
 }
 
@@ -99,24 +112,17 @@ function Grid() {
           {MENTORS.map((m) => (
             <article
               key={m.name}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-foreground/15 hover:shadow-lg"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-white/15 hover:shadow-lg"
             >
               <div className={`relative aspect-[4/3] overflow-hidden bg-gradient-to-br ${m.gradient}`}>
                 <div className="absolute inset-0 bg-grid opacity-[0.08]" />
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.25),transparent_55%)]" />
-                <div className="absolute right-4 top-4 flex flex-wrap gap-1.5">
-                  {m.bilingual && (
-                    <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#02030E]">
-                      Bilingual
-                    </span>
-                  )}
-                </div>
               </div>
 
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="font-display text-xl text-foreground">{m.name}</h3>
                 <p className="text-sm text-muted-foreground">{m.role}</p>
-                <p className="mt-4 text-sm leading-relaxed text-foreground/80">{m.bio}</p>
+                <p className="mt-4 text-sm leading-relaxed text-white/80">{m.bio}</p>
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {m.tags.map((t) => (
                     <span

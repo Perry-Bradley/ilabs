@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, Check, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Clock, Signal, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Section, SectionEyebrow, SectionHeading } from "@/components/section";
-import { CourseCard } from "@/components/course-card";
+import { PageHero } from "@/components/page-hero";
 import { COURSES, BUNDLES } from "@/lib/courses";
 
 export const metadata: Metadata = {
@@ -26,43 +26,18 @@ export default function CoursesPage() {
 
 function Hero() {
   return (
-    <Section className="relative overflow-hidden" bleed>
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-grid mask-radial opacity-50"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-brand/10 blur-[120px]"
-      />
-      <div className="container-wide pt-20 pb-12 md:pt-28 md:pb-16 text-center">
-        <SectionEyebrow className="mx-auto">Courses</SectionEyebrow>
-        <h1 className="mx-auto mt-6 max-w-3xl font-display text-5xl leading-[1.02] tracking-tight text-balance text-foreground sm:text-6xl md:text-7xl">
-          Skills the market is{" "}
-          <span className="gradient-text italic">paying for.</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
-          Every course is built around one question: what does this skill
-          unlock for you in the real world? No filler. No fluff. Just
-          career-changing capability.
-        </p>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#all-courses"
-            className="inline-flex h-12 items-center justify-center rounded-lg bg-brand px-6 text-base font-semibold text-brand-foreground shadow-brand transition-colors hover:bg-brand/90"
-          >
-            Browse all courses
-            <ArrowRight className="ml-1.5 h-4 w-4" />
-          </a>
-          <a
-            href="#bundles"
-            className="inline-flex h-12 items-center justify-center rounded-lg border border-border bg-background px-6 text-base font-semibold text-foreground transition-colors hover:bg-muted"
-          >
-            Find my path
-          </a>
-        </div>
-      </div>
-    </Section>
+    <PageHero
+      label="Courses"
+      title={
+        <>
+          Skills the market
+          <br />
+          <span className="text-white/45">is</span>{" "}
+          <span className="italic text-brand">paying for.</span>
+        </>
+      }
+      description="Seven programmes across design, development and marketing. Every course is built around one question: what does this skill unlock for you?"
+    />
   );
 }
 
@@ -74,7 +49,7 @@ function CoursesGrid() {
           <SectionHeading
             eyebrow="All courses"
             title="Built for builders."
-            description="7 programmes across design, development and marketing. New courses added every cohort."
+            description="7 programmes across design, development and marketing."
             className="max-w-xl"
           />
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -83,11 +58,85 @@ function CoursesGrid() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {COURSES.map((c) => (
-            <CourseCard key={c.slug} course={c} />
-          ))}
-        </div>
+        {/* Editorial numbered list */}
+        <ul className="mt-16 divide-y divide-white/[0.06] border-y border-white/[0.06]">
+          {COURSES.map((c, i) => {
+            const enrolling = c.status === "enrolling";
+            return (
+              <li key={c.slug}>
+                <Link
+                  href={`/courses/${c.slug}`}
+                  className="group relative grid grid-cols-1 gap-3 py-10 transition-colors md:grid-cols-12 md:gap-8 md:py-14"
+                >
+                  {/* Hover bg wash */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-[-1rem] inset-y-0 -z-10 bg-[radial-gradient(ellipse_60%_120%_at_50%_50%,rgba(0,21,255,0.06),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  />
+
+                  {/* Index */}
+                  <span className="font-display text-sm tracking-wider text-white/40 md:col-span-1 md:text-base">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+
+                  {/* Title */}
+                  <div className="md:col-span-5">
+                    <h3 className="font-display text-3xl leading-[1.05] tracking-tight text-white transition-colors duration-500 group-hover:text-brand sm:text-4xl md:text-5xl">
+                      {c.name}
+                    </h3>
+
+                    {/* Mobile-only meta + tags + cta — under title */}
+                    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground md:hidden">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Clock className="h-3 w-3" /> {c.duration}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Signal className="h-3 w-3" /> {c.level}
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-1.5 ${
+                          enrolling ? "text-yellow-300" : "text-red-300"
+                        }`}
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            enrolling ? "bg-yellow-400" : "bg-red-400"
+                          }`}
+                        />
+                        {enrolling ? "Enrolling" : "Coming soon"}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-sm leading-relaxed text-muted-foreground md:col-span-4 md:text-base">
+                    {c.short}
+                  </p>
+
+                  {/* Right rail — "Course details" + arrow inline */}
+                  <div className="hidden items-start justify-end pt-1 md:col-span-2 md:flex">
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.18em] text-white/55 transition-colors duration-500 group-hover:text-brand">
+                      Course details
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+
+                  {/* Tags row — spans full width on desktop, below title on mobile */}
+                  <div className="flex flex-wrap items-center gap-1.5 md:col-span-12 md:col-start-2">
+                    {c.tools.slice(0, 4).map((tool) => (
+                      <span
+                        key={tool}
+                        className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-white/70 transition-colors group-hover:border-brand/30 group-hover:text-brand"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </Section>
   );
@@ -116,7 +165,7 @@ function Bundles() {
               className={`relative flex flex-col rounded-2xl border p-7 transition-all hover:-translate-y-0.5 ${
                 i === 1
                   ? "border-brand bg-brand text-white shadow-brand"
-                  : "border-border bg-card hover:border-foreground/15"
+                  : "border-border bg-card hover:border-white/15"
               }`}
             >
               <Badge
@@ -167,7 +216,7 @@ function Bundles() {
               >
                 <span
                   className={`text-xs font-medium ${
-                    i === 1 ? "text-white/80" : "text-emerald-300"
+                    i === 1 ? "text-white/80" : "text-yellow-300"
                   }`}
                 >
                   {b.saves}

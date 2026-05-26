@@ -56,21 +56,6 @@ export default async function CourseDetailPage(
 
   return (
     <>
-      {/* Breadcrumb */}
-      <div className="border-b border-white/[0.06]">
-        <div className="container-wide flex items-center gap-2 py-3 text-xs text-muted-foreground">
-          <Link href="/" className="hover:text-foreground">
-            Home
-          </Link>
-          <span>›</span>
-          <Link href="/courses" className="hover:text-foreground">
-            Courses
-          </Link>
-          <span>›</span>
-          <span className="text-brand">{course.name}</span>
-        </div>
-      </div>
-
       {/* Hero */}
       <Section className="relative overflow-hidden bg-ink text-white" bleed>
         <div
@@ -81,15 +66,15 @@ export default async function CourseDetailPage(
           aria-hidden
           className="absolute inset-0 -z-10 bg-grid opacity-[0.07]"
         />
-        <div className="container-wide py-16 md:py-24">
+        <div className="container-wide pb-16 pt-32 md:pb-24 md:pt-40">
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge
                   className={
                     enrolling
-                      ? "bg-emerald-500/20 text-emerald-200"
-                      : "bg-amber-500/20 text-amber-200"
+                      ? "bg-yellow-500/20 text-yellow-200"
+                      : "bg-red-500/20 text-red-200"
                   }
                 >
                   {enrolling ? "Enrolling now" : "Coming soon"}
@@ -206,7 +191,7 @@ export default async function CourseDetailPage(
         </div>
       </Section>
 
-      {/* Curriculum */}
+      {/* Curriculum — editorial numbered list */}
       <Section id="curriculum">
         <div className="container-wide">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -219,38 +204,48 @@ export default async function CourseDetailPage(
             </p>
           </div>
 
-          <div className="mt-10">
-            <Accordion className="rounded-2xl border border-border bg-card divide-y divide-border">
-              {course.modules.map((m, i) => (
-                <AccordionItem
-                  key={i}
-                  value={`module-${i}`}
-                  className="border-0 px-6"
-                >
-                  <AccordionTrigger className="py-5 hover:no-underline">
-                    <div className="flex items-center gap-4 text-left">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-xs font-semibold text-brand">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="font-display text-lg text-foreground">
-                        {m.title}
-                      </span>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-5 pl-12 text-sm text-muted-foreground">
-                    <ul className="space-y-2">
-                      {m.lessons.map((l) => (
-                        <li key={l} className="flex items-center gap-2">
-                          <span className="h-1 w-1 rounded-full bg-brand" />
-                          {l}
-                        </li>
-                      ))}
-                    </ul>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
+          <ul className="mt-14 divide-y divide-white/[0.06] border-y border-white/[0.06]">
+            {course.modules.map((m, i) => (
+              <li
+                key={i}
+                className="group relative grid grid-cols-1 gap-3 py-10 transition-colors md:grid-cols-12 md:gap-8 md:py-14"
+              >
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-[-1rem] inset-y-0 -z-10 bg-[radial-gradient(ellipse_60%_120%_at_50%_50%,rgba(0,21,255,0.06),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                />
+
+                {/* Module number */}
+                <span className="font-display text-sm tracking-wider text-white/40 md:col-span-1 md:text-base">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+
+                {/* Title */}
+                <h3 className="font-display text-3xl leading-[1.05] tracking-tight text-white transition-colors duration-500 group-hover:text-brand sm:text-4xl md:col-span-5 md:text-5xl">
+                  {m.title}
+                </h3>
+
+                {/* Lessons list */}
+                <div className="md:col-span-5">
+                  <ul className="space-y-2">
+                    {m.lessons.map((l) => (
+                      <li key={l} className="flex items-start gap-2 text-sm text-muted-foreground md:text-base">
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand" />
+                        {l}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Right rail — WEEK label, desktop only */}
+                <div className="hidden md:col-span-1 md:block">
+                  <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-white/40">
+                    Week {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 
@@ -282,8 +277,8 @@ export default async function CourseDetailPage(
             </div>
 
             <aside className="lg:col-span-5">
-              <div className="sticky top-24 rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.06] p-7">
-                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+              <div className="sticky top-24 rounded-2xl border border-yellow-400/25 bg-yellow-500/[0.06] p-7">
+                <p className="text-xs font-semibold uppercase tracking-wider text-yellow-300">
                   Prerequisites
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-foreground">
@@ -291,8 +286,8 @@ export default async function CourseDetailPage(
                   zero — what you need is curiosity and the commitment to show
                   up.
                 </p>
-                <div className="mt-6 border-t border-emerald-400/25 pt-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                <div className="mt-6 border-t border-yellow-400/25 pt-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-yellow-300">
                     You'll need
                   </p>
                   <ul className="mt-3 space-y-2.5 text-sm">
@@ -302,7 +297,7 @@ export default async function CourseDetailPage(
                       { icon: Heart, text: "Curiosity & willingness to learn" },
                     ].map(({ icon: Icon, text }) => (
                       <li key={text} className="flex items-center gap-2.5 text-foreground">
-                        <Icon className="h-4 w-4 text-emerald-300" />
+                        <Icon className="h-4 w-4 text-yellow-300" />
                         {text}
                       </li>
                     ))}
@@ -398,7 +393,7 @@ export default async function CourseDetailPage(
                   <p className="text-sm text-muted-foreground">
                     {course.mentor.title}
                   </p>
-                  <p className="mt-4 text-sm leading-relaxed text-foreground/80">
+                  <p className="mt-4 text-sm leading-relaxed text-white/80">
                     {course.mentor.bio}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-1.5">
@@ -410,11 +405,6 @@ export default async function CourseDetailPage(
                         {t}
                       </span>
                     ))}
-                    {course.mentor.bilingual && (
-                      <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-300 ring-1 ring-emerald-500/20">
-                        Bilingual EN/FR
-                      </span>
-                    )}
                   </div>
                 </div>
               </div>
@@ -452,85 +442,57 @@ export default async function CourseDetailPage(
       {/* Pricing */}
       <Section className="border-t border-white/[0.06]">
         <div className="container-wide">
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
-              <SectionHeading
-                eyebrow="Pricing"
-                title="Invest in your future."
-                description="One course. Two ways to pay. Mobile money supported. Scholarships every cohort."
-              />
+          <div className="mx-auto max-w-3xl">
+            <SectionHeading
+              eyebrow="Pricing"
+              title="Invest in your future."
+              description="One course. Two ways to pay. Mobile money supported."
+            />
 
-              <div className="mt-10 grid gap-4 sm:grid-cols-2">
-                <div className="relative rounded-2xl border-2 border-brand bg-card p-6">
-                  <Badge className="absolute -top-3 left-6 bg-brand text-white">
-                    Recommended
-                  </Badge>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-brand">
-                    One-time
-                  </p>
-                  <p className="mt-3 font-display text-3xl text-foreground">
-                    {course.priceOneTime}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Pay in full · 5% early-bird discount
-                  </p>
-                  <Button asChild className="mt-6 w-full bg-brand text-brand-foreground hover:bg-brand/90" size="lg">
-                    <Link href={`/apply?course=${course.slug}`}>Apply now</Link>
-                  </Button>
-                </div>
-                <div className="rounded-2xl border border-border bg-card p-6">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Monthly plan
-                  </p>
-                  <p className="mt-3 font-display text-3xl text-foreground">
-                    {course.priceMonthly}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Spread the cost across the course duration
-                  </p>
-                  <Button asChild variant="outline" className="mt-6 w-full" size="lg">
-                    <Link href={`/apply?course=${course.slug}`}>Apply now</Link>
-                  </Button>
-                </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              <div className="relative rounded-2xl border-2 border-brand bg-card p-6">
+                <Badge className="absolute -top-3 left-6 bg-brand text-white">
+                  Recommended
+                </Badge>
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+                  One-time
+                </p>
+                <p className="mt-3 font-display text-3xl text-foreground">
+                  {course.priceOneTime}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Pay in full · 5% early-bird discount
+                </p>
+                <Button asChild className="mt-6 w-full bg-brand text-brand-foreground hover:bg-brand/90" size="lg">
+                  <Link href={`/apply?course=${course.slug}`}>Apply now</Link>
+                </Button>
               </div>
-
-              <div className="mt-6 flex flex-wrap gap-2 text-xs text-muted-foreground">
-                {["MTN Mobile Money", "Orange Money", "Bank transfer"].map((p) => (
-                  <span
-                    key={p}
-                    className="rounded-full border border-border bg-card px-2.5 py-1"
-                  >
-                    {p}
-                  </span>
-                ))}
+              <div className="rounded-2xl border border-border bg-card p-6">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Monthly plan
+                </p>
+                <p className="mt-3 font-display text-3xl text-foreground">
+                  {course.priceMonthly}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Spread the cost across the course duration
+                </p>
+                <Button asChild variant="outline" className="mt-6 w-full" size="lg">
+                  <Link href={`/apply?course=${course.slug}`}>Apply now</Link>
+                </Button>
               </div>
             </div>
 
-            <aside className="rounded-2xl border border-amber-400/25 bg-amber-500/[0.06] p-7 lg:col-span-5">
-              <p className="font-display text-2xl text-foreground">Scholarships</p>
-              <p className="mt-3 text-sm leading-relaxed text-foreground/80">
-                15–25% of every cohort receive partial (20–50%) or full
-                scholarships. Apply with a short portfolio, an essay, or a
-                video answering: <em>why now?</em>
-              </p>
-              <ul className="mt-5 space-y-2 text-sm text-foreground">
-                {[
-                  "Portfolio-based applications",
-                  "Need-based scholarships available",
-                  "Open to every applicant",
-                ].map((t) => (
-                  <li key={t} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 text-amber-300" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <Button asChild variant="outline" className="mt-6 w-full border-amber-400/30 bg-amber-500/[0.04] text-amber-200 hover:bg-amber-500/10 hover:text-amber-100" size="lg">
-                <Link href={`/apply?course=${course.slug}&scholarship=true`}>
-                  Apply for a scholarship <ArrowUpRight className="ml-1 h-4 w-4" />
-                </Link>
-              </Button>
-            </aside>
+            <div className="mt-6 flex flex-wrap gap-2 text-xs text-muted-foreground">
+              {["MTN Mobile Money", "Orange Money", "Bank transfer"].map((p) => (
+                <span
+                  key={p}
+                  className="rounded-full border border-border bg-card px-2.5 py-1"
+                >
+                  {p}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </Section>
@@ -547,10 +509,6 @@ export default async function CourseDetailPage(
                   a: "Yes — please bring your own laptop. Internet is provided in the lab.",
                 },
                 {
-                  q: "Is the course in English or French?",
-                  a: "Bilingual. Lectures are conducted in English with French support; materials are available in both languages.",
-                },
-                {
                   q: "What happens if I miss a class?",
                   a: "Every session is recorded and reviewed in the cohort group. You can also book a 1-on-1 catch-up with your mentor.",
                 },
@@ -561,10 +519,6 @@ export default async function CourseDetailPage(
                 {
                   q: "Can I get a job or freelance clients after this course?",
                   a: "Yes — we run dedicated portfolio + LinkedIn sessions, and connect graduates to client briefs in the alumni network.",
-                },
-                {
-                  q: "How do I apply for a scholarship?",
-                  a: "Mark 'Yes' on the application form. We'll send a short essay/portfolio prompt within 48 hours.",
                 },
                 {
                   q: "What is the class size?",

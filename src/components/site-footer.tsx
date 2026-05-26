@@ -13,11 +13,11 @@ const COURSES = [
 
 const COMPANY = [
   { href: "/about", label: "About Labs" },
-  { href: "/how-it-works", label: "How it works" },
   { href: "/mentors", label: "Our Mentors" },
   { href: "/community", label: "Community" },
   { href: "/blog", label: "Blog" },
   { href: "/resources", label: "Resources" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const LEGAL = [

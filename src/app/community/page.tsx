@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Calendar, Check, Gift, MessageCircle, Users }
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Section, SectionEyebrow, SectionHeading } from "@/components/section";
+import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = {
   title: "Community — Invollv Labs",
@@ -24,29 +25,29 @@ export default function CommunityPage() {
 
 function Hero() {
   return (
-    <Section className="bg-ink text-white relative overflow-hidden" bleed>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-grid opacity-[0.06]" />
-      <div aria-hidden className="absolute -top-40 left-1/2 -z-10 h-[640px] w-[640px] -translate-x-1/2 rounded-full bg-brand/30 blur-[160px]" />
-      <div className="container-wide py-24 md:py-32 text-center">
-        <SectionEyebrow className="mx-auto border-white/15 bg-white/[0.04] text-white/85">Community</SectionEyebrow>
-        <h1 className="mx-auto mt-7 max-w-3xl font-display text-5xl leading-[1.02] tracking-tight text-balance text-white sm:text-6xl md:text-7xl">
-          You don't just learn here. <br />
-          You <span className="gradient-text italic">belong</span> here.
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-white/65">
-          The community is not a bonus feature — it's one of the most valuable
-          things Invollv Labs offers. A network of people building the same
-          future you are.
-        </p>
-        <div className="mt-9">
-          <Button asChild size="lg" className="h-12 bg-white px-6 text-base text-[#02030E] hover:bg-white/90">
-            <Link href="#free">
-              Join the free community <ArrowRight className="ml-1.5 h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
-      </div>
-    </Section>
+    <PageHero
+      label="Community"
+      title={
+        <>
+          You don&apos;t just learn here.
+          <br />
+          <span className="text-white/45">You</span>{" "}
+          <span className="italic text-brand">belong</span>{" "}
+          <span className="text-white/45">here.</span>
+        </>
+      }
+      description="The community is not a bonus feature — it's one of the most valuable things Invollv Labs offers. A network of people building the same future you are."
+    >
+      <Link
+        href="#free"
+        className="group inline-flex items-center gap-1 rounded-full bg-white py-1.5 pl-6 pr-1.5 text-sm font-medium text-[#02030E] transition-colors hover:bg-white/90"
+      >
+        Join the free community
+        <span className="ml-2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#02030E] text-white transition-transform duration-300 group-hover:rotate-45">
+          <ArrowRight className="h-4 w-4" />
+        </span>
+      </Link>
+    </PageHero>
   );
 }
 
@@ -173,8 +174,8 @@ function Free() {
 function Events() {
   const events = [
     { month: "JAN", day: "15", title: "Free 3-day Figma intro workshop", loc: "Buea Lab · In-person", color: "bg-brand/15 text-brand ring-1 ring-brand/30" },
-    { month: "FEB", day: "03", title: "Cohort 01 demo day", loc: "Buea Lab · Public", color: "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/25" },
-    { month: "MAR", day: "22", title: "African Designers Mixer", loc: "Online · Free", color: "bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/25" },
+    { month: "FEB", day: "03", title: "Cohort 01 demo day", loc: "Buea Lab · Public", color: "bg-yellow-500/15 text-yellow-300 ring-1 ring-yellow-500/25" },
+    { month: "MAR", day: "22", title: "African Designers Mixer", loc: "Online · Free", color: "bg-red-500/15 text-red-300 ring-1 ring-red-500/25" },
   ];
   return (
     <Section>
@@ -187,7 +188,7 @@ function Events() {
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {events.map((e) => (
-            <article key={e.title} className="rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-foreground/15">
+            <article key={e.title} className="rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-white/15">
               <div className="flex items-start gap-4">
                 <div className={`grid h-14 w-14 shrink-0 place-items-center rounded-xl ${e.color}`}>
                   <div className="text-center">

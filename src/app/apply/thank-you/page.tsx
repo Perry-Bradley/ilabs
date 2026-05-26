@@ -17,8 +17,8 @@ export default function ThankYouPage() {
 
       <div className="container-wide py-20 md:py-28">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-grid h-16 w-16 place-items-center rounded-full border-2 border-emerald-400/40 bg-emerald-500/15">
-            <Check className="h-7 w-7 text-emerald-300" />
+          <div className="inline-grid h-16 w-16 place-items-center rounded-full border-2 border-yellow-400/40 bg-yellow-500/15">
+            <Check className="h-7 w-7 text-yellow-300" />
           </div>
           <SectionEyebrow className="mx-auto mt-7">Application received</SectionEyebrow>
           <h1 className="mx-auto mt-6 max-w-2xl font-display text-4xl leading-[1.05] tracking-tight text-balance text-foreground sm:text-5xl md:text-6xl">
@@ -30,7 +30,7 @@ export default function ThankYouPage() {
             personally and will respond to you within 48 hours.
           </p>
 
-          <div className="mx-auto mt-10 max-w-md rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.06] p-6 text-left">
+          <div className="mx-auto mt-10 max-w-md rounded-2xl border border-yellow-400/25 bg-yellow-500/[0.06] p-6 text-left">
             <p className="font-display text-lg text-foreground">What happens next</p>
             <ol className="mt-5 space-y-3 text-sm">
               {[
@@ -39,10 +39,10 @@ export default function ThankYouPage() {
                 "Welcome pack + class schedule sent",
               ].map((s, i) => (
                 <li key={s} className="flex gap-3">
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-500 text-[10px] font-semibold text-white">
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-yellow-500 text-[10px] font-semibold text-background">
                     {i + 1}
                   </span>
-                  <p className="text-foreground/85">{s}</p>
+                  <p className="text-white/85">{s}</p>
                 </li>
               ))}
             </ol>

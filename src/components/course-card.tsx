@@ -38,13 +38,14 @@ type IconComponent =
   | ((props: { className?: string }) => React.ReactElement);
 
 const COURSE_ICONS: Record<string, IconComponent> = {
-  "figma-for-product-design": FigmaMark,
-  "webflow-masterclass": Globe,
-  "framer-masterclass": Wand2,
-  "brand-strategy": Palette,
-  "wordpress-masterclass": FileCode2,
-  "seo-masterclass": Search,
-  flutterflow: Smartphone,
+  "ui-ux": FigmaMark,
+  "wordpress": FileCode2,
+  "graphic-design": Palette,
+  "video-editing": Wand2,
+  "ai-fluency": Globe,
+  "brand-identity-and-strategy": Palette,
+  "mobile-dev-with-ai": Smartphone,
+  "seo-fundamentals": Search,
 };
 
 type CourseCardProps = {
@@ -61,15 +62,18 @@ export function CourseCard({ course, className }: CourseCardProps) {
       href={`/courses/${course.slug}`}
       style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-card transition-all duration-500 hover:-translate-y-1 hover:border-white/15 hover:shadow-[0_30px_60px_-25px_rgba(0,21,255,0.45)]",
+        "group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.07] bg-card transition-all duration-500 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_30px_70px_-30px_rgba(0,21,255,0.35)]",
         className
       )}
     >
-      <div className="relative h-40 w-full overflow-hidden bg-[#06081E] ring-1 ring-inset ring-white/[0.04]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(0,21,255,0.18),transparent_60%)] transition-opacity duration-500 group-hover:opacity-0" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(0,21,255,0.32),transparent_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-        <div className="absolute inset-0 bg-grid opacity-[0.06]" />
-        <div className="absolute left-5 top-5 flex items-center gap-2">
+      {/* Thumbnail — dark navy with brand glow */}
+      <div className="relative h-44 w-full overflow-hidden bg-[#0A1140] ring-1 ring-inset ring-white/[0.05]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(0,21,255,0.35),transparent_55%)] transition-opacity duration-700 group-hover:opacity-0" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_55%,rgba(0,21,255,0.55),transparent_60%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+        <div className="absolute inset-0 bg-grid opacity-[0.10]" />
+
+        {/* Status pill */}
+        <div className="absolute left-5 top-5">
           <span
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur",
@@ -81,32 +85,37 @@ export function CourseCard({ course, className }: CourseCardProps) {
             <span
               className={cn(
                 "h-1.5 w-1.5 rounded-full",
-                enrolling ? "bg-emerald-500" : "bg-amber-300"
+                enrolling ? "bg-yellow-500" : "bg-red-300"
               )}
             />
             {enrolling ? "Enrolling now" : "Coming soon"}
           </span>
         </div>
+
+        {/* Category */}
         <div className="absolute right-5 top-5">
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-medium text-white/80 ring-1 ring-white/10 backdrop-blur-sm">
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-medium text-white/85 ring-1 ring-white/10 backdrop-blur-sm">
             {course.category}
           </span>
         </div>
+
+        {/* Icon + first-word title */}
         <div className="absolute bottom-5 left-5 flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-white/85">
+          <span className="grid h-12 w-12 place-items-center rounded-xl border border-white/15 bg-white/10 text-white shadow-sm backdrop-blur transition-all duration-500 group-hover:bg-brand group-hover:border-brand group-hover:text-white">
             <Icon className="h-5 w-5" />
           </span>
-          <p className="font-display text-2xl leading-tight text-white/90">
+          <p className="font-display text-2xl leading-tight tracking-tight text-white">
             {course.name.split(" ")[0]}
           </p>
         </div>
       </div>
 
+      {/* Body */}
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-display text-xl leading-tight tracking-tight text-foreground">
           {course.name}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
           {course.short}
         </p>
 
@@ -114,25 +123,26 @@ export function CourseCard({ course, className }: CourseCardProps) {
           {course.tools.slice(0, 3).map((tool) => (
             <span
               key={tool}
-              className="inline-flex items-center rounded-md bg-secondary px-2 py-0.5 text-[11px] font-medium text-foreground/70"
+              className="inline-flex items-center rounded-md bg-secondary px-2 py-0.5 text-[11px] font-medium text-white/70"
             >
               {tool}
             </span>
           ))}
         </div>
 
+        {/* Bottom row */}
         <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1">
+            <span className="inline-flex items-center gap-1.5">
               <Clock className="h-3 w-3" /> {course.duration}
             </span>
-            <span className="inline-flex items-center gap-1">
+            <span className="inline-flex items-center gap-1.5">
               <Signal className="h-3 w-3" /> {course.level}
             </span>
           </div>
           <span
             className={cn(
-              "inline-flex items-center gap-1 text-sm font-semibold transition-transform group-hover:translate-x-0.5",
+              "inline-flex items-center gap-1.5 text-sm font-semibold transition-transform duration-500 group-hover:translate-x-1",
               enrolling ? "text-brand" : "text-muted-foreground"
             )}
           >

@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Section, SectionEyebrow, SectionHeading } from "@/components/section";
+import { PageHero } from "@/components/page-hero";
 import { COURSES } from "@/lib/courses";
 
 export const metadata: Metadata = {
@@ -32,22 +33,17 @@ export default function ApplyPage() {
 
 function Hero() {
   return (
-    <Section className="relative overflow-hidden" bleed>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-grid mask-radial opacity-50" />
-      <div className="container-wide pt-20 pb-12 md:pt-28 md:pb-16 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-foreground px-4 py-1.5 text-xs font-semibold text-white">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          Next cohort · January 2026 · 12 spots remaining
-        </div>
-        <h1 className="mx-auto mt-7 max-w-3xl font-display text-5xl leading-[1.02] tracking-tight text-balance text-foreground sm:text-6xl md:text-7xl">
-          Your first step <span className="gradient-text italic">starts here.</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
-          This short application takes 5 minutes. We review every one
-          personally and respond within 48 hours.
-        </p>
-      </div>
-    </Section>
+    <PageHero
+      label="Application · Cohort 01 · 12 spots remaining"
+      title={
+        <>
+          Your first step
+          <br />
+          <span className="italic text-brand">starts here.</span>
+        </>
+      }
+      description="This short application takes 5 minutes. We review every one personally and respond within 48 hours."
+    />
   );
 }
 
@@ -150,9 +146,6 @@ function Form() {
                   </SelectContent>
                 </Select>
               </Field>
-              <Field label="Apply for scholarship?" htmlFor="scholarship">
-                <Radio name="scholarship" options={["Yes", "No"]} />
-              </Field>
               <Field label="Payment preference" htmlFor="payment">
                 <Radio name="payment" options={["One-time payment", "Monthly instalments"]} />
               </Field>
@@ -193,27 +186,11 @@ function Form() {
               </ol>
             </div>
 
-            <div className="rounded-2xl border border-amber-400/25 bg-amber-500/[0.06] p-6">
-              <p className="font-display text-xl text-foreground">Scholarships</p>
-              <p className="mt-2 text-sm text-foreground/80">
-                15–25% of every cohort receive partial or full scholarships.
-                Mark <em>Yes</em> on the form to be invited.
-              </p>
-              <ul className="mt-4 space-y-1.5 text-sm">
-                {["Portfolio applications", "Need-based aid available"].map((t) => (
-                  <li key={t} className="flex items-center gap-2 text-foreground/80">
-                    <Check className="h-3.5 w-3.5 text-amber-300" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
             <div className="rounded-2xl border border-border bg-card p-6">
               <p className="font-display text-xl text-foreground">Need to talk?</p>
               <ul className="mt-4 space-y-3 text-sm">
                 <li className="flex items-center gap-3 text-foreground">
-                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/25">
+                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-yellow-500/15 text-yellow-300 ring-1 ring-yellow-500/25">
                     <MessageCircle className="h-4 w-4" />
                   </span>
                   WhatsApp +237 6XX XXX XXX
@@ -225,7 +202,7 @@ function Form() {
                   hello@invollv.com
                 </li>
                 <li className="flex items-center gap-3 text-foreground">
-                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/25">
+                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-red-500/15 text-red-300 ring-1 ring-red-500/25">
                     <Phone className="h-4 w-4" />
                   </span>
                   Mon–Fri · 9am–6pm WAT

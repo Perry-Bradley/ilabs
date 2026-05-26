@@ -36,7 +36,6 @@ const DOCS: LegalDoc[] = [
       { heading: "Refund policy", body: "A full refund is available within the first 7 days of the course. After that, monthly plan students may withdraw at the end of any month. One-time payment students may receive a pro-rated refund up to the midpoint of the course." },
       { heading: "Attendance requirements", body: "Students are expected to attend all scheduled sessions. Up to 3 absences are allowed per course. Beyond that, completion of additional make-up work may be required to graduate." },
       { heading: "Code of conduct", body: "All students agree to abide by the Invollv Labs Code of Conduct. Violations may result in removal from the programme without refund." },
-      { heading: "Scholarships", body: "Scholarship recipients agree to attend all sessions and complete capstone projects on time. Scholarships are reviewed cohort-by-cohort and are not guaranteed for future programmes." },
       { heading: "Intellectual property", body: "All course materials are the intellectual property of Invollv Labs. Students retain full ownership of the work they create during the programme." },
     ],
   },
@@ -49,7 +48,7 @@ const DOCS: LegalDoc[] = [
       { heading: "Anti-harassment policy", body: "Invollv Labs is committed to providing a harassment-free environment for everyone, regardless of gender, gender identity, sexual orientation, disability, physical appearance, body size, race, ethnicity, religion, age, or political beliefs." },
       { heading: "Inclusive language", body: "We expect all students, mentors and staff to use inclusive language in classes, written work, online channels and in the lab." },
       { heading: "Reporting", body: "If you experience or witness any behaviour that violates this code, please report it confidentially to conduct@invollv.com. All reports are taken seriously and reviewed promptly." },
-      { heading: "Gender equity commitment", body: "We are committed to a target of at least 40% women enrolled in every cohort. Our scholarship programme prioritises gender balance and access for under-represented groups." },
+      { heading: "Gender equity commitment", body: "We are committed to a target of at least 40% women enrolled in every cohort. We actively prioritise gender balance and access for under-represented groups." },
       { heading: "Safety standards", body: "The Invollv Labs lab and digital spaces are maintained as safe environments. Inappropriate behaviour, harassment, or unsafe practices result in immediate review and possible removal." },
       { heading: "Continued learning", body: "We update this code regularly with student input. Suggestions are welcomed at conduct@invollv.com." },
     ],
@@ -109,7 +108,7 @@ export default async function LegalPage(props: PageProps<"/legal/[slug]">) {
             {doc.sections.map((s) => (
               <article key={s.heading} className="rounded-2xl border border-border bg-card p-7">
                 <h2 className="font-display text-xl text-foreground">{s.heading}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/80">{s.body}</p>
+                <p className="mt-3 text-sm leading-relaxed text-white/80">{s.body}</p>
               </article>
             ))}
           </div>

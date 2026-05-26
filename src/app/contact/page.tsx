@@ -22,6 +22,13 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Section, SectionEyebrow, SectionHeading } from "@/components/section";
+import { PageHero } from "@/components/page-hero";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export const metadata: Metadata = {
   title: "Contact — Invollv Labs",
@@ -33,25 +40,22 @@ export default function ContactPage() {
     <>
       <Hero />
       <Layout />
+      <FAQ />
     </>
   );
 }
 
 function Hero() {
   return (
-    <Section className="relative overflow-hidden" bleed>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-grid mask-radial opacity-50" />
-      <div className="container-wide pt-20 pb-12 md:pt-28 md:pb-16 text-center">
-        <SectionEyebrow className="mx-auto">Get in touch</SectionEyebrow>
-        <h1 className="mx-auto mt-6 max-w-3xl font-display text-5xl leading-[1.02] tracking-tight text-balance text-foreground sm:text-6xl md:text-7xl">
-          Let's <span className="gradient-text italic">talk.</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-xl text-pretty text-lg text-muted-foreground">
-          Questions about a course? Press, partnerships, or scholarships?
-          Whatever it is, we'd love to hear from you.
-        </p>
-      </div>
-    </Section>
+    <PageHero
+      label="Get in touch"
+      title={
+        <>
+          Let&apos;s <span className="italic text-brand">talk.</span>
+        </>
+      }
+      description="Questions about a course? Press or partnerships? Whatever it is, we'd love to hear from you."
+    />
   );
 }
 
@@ -102,7 +106,7 @@ function Layout() {
               <p className="font-display text-xl text-foreground">Direct channels</p>
               <ul className="mt-5 space-y-3">
                 <li className="flex items-center gap-3">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/25">
+                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-yellow-500/15 text-yellow-300 ring-1 ring-yellow-500/25">
                     <MessageCircle className="h-4 w-4" />
                   </span>
                   <div>
@@ -141,7 +145,7 @@ function Layout() {
 
             <div className="rounded-2xl border border-border bg-card p-6">
               <p className="font-display text-xl text-foreground">Visit the lab</p>
-              <p className="mt-2 flex items-center gap-2 text-sm text-foreground/80">
+              <p className="mt-2 flex items-center gap-2 text-sm text-white/80">
                 <MapPin className="h-4 w-4 text-brand" /> Molyko, Buea, Cameroon
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -149,6 +153,77 @@ function Layout() {
               </p>
             </div>
           </aside>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+/* ───────────────────────── FAQ ───────────────────────── */
+const FAQS = [
+  {
+    q: "When does the next cohort start?",
+    a: "Cohort 01 begins July 2026 in Buea. Applications are open now and we review every one personally within 48 hours.",
+  },
+  {
+    q: "How much does a course cost?",
+    a: "Courses range from XAF 150,000 to 200,000 one-time, or roughly XAF 55,000–70,000 per month over the course duration. Pricing for each programme is on its course page.",
+  },
+  {
+    q: "Do you accept mobile money?",
+    a: "Yes — MTN Mobile Money, Orange Money and direct bank transfer are all accepted. You'll receive payment instructions after your application is accepted.",
+  },
+  {
+    q: "Do I need a laptop?",
+    a: "Yes — please bring your own laptop. High-speed internet is provided in the Buea lab.",
+  },
+  {
+    q: "What happens if I miss a class?",
+    a: "Every session is recorded and posted in the cohort group. You can also book a 1-on-1 catch-up with your mentor.",
+  },
+  {
+    q: "Will Invollv Labs help me find work?",
+    a: "Yes. Every cohort includes dedicated portfolio + LinkedIn sessions, and graduates plug into the alumni network where client briefs are shared regularly.",
+  },
+  {
+    q: "What's the class size?",
+    a: "Up to 30 students per cohort. Small enough that every mentor knows every student by name.",
+  },
+];
+
+function FAQ() {
+  return (
+    <Section className="border-t border-white/[0.06]">
+      <div className="container-wide">
+        <SectionHeading
+          eyebrow="Frequently asked"
+          title={
+            <>
+              Quick answers,{" "}
+              <span className="italic text-brand">no fluff.</span>
+            </>
+          }
+          description="If something's still unclear after this, send us a message above — we reply within 48 hours."
+          className="max-w-3xl"
+        />
+
+        <div className="mx-auto mt-12 max-w-3xl">
+          <Accordion className="overflow-hidden rounded-2xl border border-border bg-card divide-y divide-border">
+            {FAQS.map((item, i) => (
+              <AccordionItem
+                key={i}
+                value={`faq-${i}`}
+                className="border-0 px-6"
+              >
+                <AccordionTrigger className="py-5 text-left font-display text-base text-foreground hover:no-underline sm:text-lg">
+                  {item.q}
+                </AccordionTrigger>
+                <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground">
+                  {item.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </div>
     </Section>

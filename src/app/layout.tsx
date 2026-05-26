@@ -3,6 +3,8 @@ import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SmoothScroll } from "@/components/smooth-scroll";
+import { FinalCTA } from "@/components/final-cta";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -20,7 +22,7 @@ const display = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Invollv Labs — From zero to builder. Cameroon's digital academy.",
   description:
-    "Invollv Labs is where Cameroonians learn to design, build, and ship digital products that compete on the global stage. Bilingual, in-person, lifetime mentorship.",
+    "Invollv Labs is where Cameroonians learn to design, build, and ship digital products that compete on the global stage. In-person, lifetime mentorship.",
   metadataBase: new URL("https://labs.invollv.com"),
   openGraph: {
     title: "Invollv Labs",
@@ -43,12 +45,15 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${display.variable} h-full antialiased dark`}
+      className={`${inter.variable} ${display.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        <SmoothScroll>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <FinalCTA />
+          <SiteFooter />
+        </SmoothScroll>
       </body>
     </html>
   );
