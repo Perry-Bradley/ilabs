@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" fill="none">
+  <!-- 'inv' -->
+  <text x="0" y="44" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="800" font-size="44" letter-spacing="-0.05em" fill="currentColor">inv</text>
+  <!-- hollow ring as 'o' -->
+  <ellipse cx="91" cy="29" rx="14" ry="11" fill="none" stroke="#0015FF" stroke-width="5"/>
+  <!-- 'llv' -->
+  <text x="111" y="44" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="800" font-size="44" letter-spacing="-0.05em" fill="currentColor">llv</text>
+  <!-- the small mark on bottom-left of the 'i' -->
+  <rect x="-2" y="50" width="9" height="4" rx="1" fill="#0015FF"/>
+  <!-- 'Labs' -->
+  <text x="176" y="52" font-family="Inter, system-ui, -apple-system, sans-serif" font-weight="700" font-size="18" letter-spacing="-0.01em" fill="#0015FF">Labs</text>
+</svg>

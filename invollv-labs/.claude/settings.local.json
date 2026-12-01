@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"c:/Users/USER/Desktop/All/ilabs/invollv-labs/src/app/mentors/[slug]\")",
+      "Bash(npx tsc *)",
+      "Bash(npx next *)",
+      "Bash(mkdir -p \"c:/Users/USER/Desktop/All/ilabs/invollv-labs/src/app/blog/[slug]\")",
+      "Bash(xargs grep -lP ' — ')",
+      "Bash(node -e ' *)",
+      "Bash(powershell.exe -NoProfile -Command 'Add-Type -A System.IO.Compression.FileSystem; $z=[IO.Compression.ZipFile]::OpenRead\\(\\(Resolve-Path '\\\\''.\\\\invollv-site.zip'\\\\''\\)\\); '\\\\''TOTAL ENTRIES: '\\\\'' + $z.Entries.Count; '\\\\''CSS/_next entries: '\\\\'' + \\($z.Entries | Where-Object { $_.FullName -match '\\\\''_next'\\\\'' }\\).Count; $z.Entries | Where-Object { $_.FullName -match '\\\\''\\\\.css$'\\\\'' } | Select-Object -Expand FullName; $z.Dispose\\(\\)')",
+      "Bash(rm -f invollv-site.zip)",
+      "Bash(tar.exe -a -c -f invollv-site.zip -C out .)",
+      "Bash(powershell.exe -NoProfile -Command 'Add-Type -A System.IO.Compression.FileSystem; $z=[IO.Compression.ZipFile]::OpenRead\\(\\(Resolve-Path '\\\\''.\\\\invollv-site.zip'\\\\''\\)\\); '\\\\''_next entries: '\\\\'' + \\($z.Entries | ? { $_.FullName -match '\\\\''_next'\\\\'' }\\).Count; $z.Entries | ? { $_.FullName -match '\\\\''css$'\\\\'' -or $_.FullName -eq '\\\\''.htaccess'\\\\'' -or $_.FullName -eq '\\\\''index.html'\\\\'' } | Select -Expand FullName; $z.Dispose\\(\\)')",
+      "Bash(python -c ' *)",
+      "Bash(python -c \"import zipfile; n=zipfile.ZipFile\\('invollv-site.zip'\\).namelist\\(\\); print\\('zip entries:', len\\(n\\), '| backslashes:', sum\\(1 for x in n if chr\\(92\\) in x\\)\\)\")",
+      "Bash(python -c \"import zipfile; h=zipfile.ZipFile\\('invollv-site.zip'\\).read\\('apply/index.html'\\).decode\\(\\); print\\('payment details in zip:', 'How payment works' in h\\); print\\('pt-40 spacing in zip:', 'pt-40' in h\\)\")"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\USER\\Desktop\\All\\ilabs\\invollv-labs\\src\\app\\mentors",
+      "c:\\Users\\USER\\Desktop\\All\\ilabs\\invollv-labs\\src\\app\\blog"
+    ]
+  }
+}

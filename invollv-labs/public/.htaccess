@@ -1,0 +1,23 @@
+# ── Custom error pages ───────────────────────────────────────────────
+ErrorDocument 404 /404.html
+
+# ── Trailing-slash routing (required for Next.js static export) ──────
+# If the request is for a real file/directory, serve it directly.
+RewriteEngine On
+RewriteBase /
+
+# Serve existing files and directories as-is
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# If the URL has no trailing slash AND no extension, try adding /index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]+$
+RewriteRule ^(.*)$ /$1/index.html [L]
+
+# Fallback: try the path as /path/index.html (handles trailing slash URLs)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} /$
+RewriteRule ^(.*)$ /$1index.html [L]
